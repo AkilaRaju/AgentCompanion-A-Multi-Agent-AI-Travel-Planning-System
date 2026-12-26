@@ -1,14 +1,51 @@
-# AgentCompanion-A-Multi-Agent-AI-Travel-Planning-System
+## 🚀 How to Run This Project
 
-## How to run  this project?
-1.Create a virtual environment 
-``` bash
+Follow these steps to set up and run the AgentCompanion project locally.
+
+### 1. Clone the Repository
+
+```bash
+git clone <YOUR_GITHUB_REPOSITORY_URL>
+```
+
+Navigate to the project directory:
+
+```bash
+cd AgentCompanion-A-Multi-Agent-AI-Travel-Planning-System
+```
+
+### 2. Create a Virtual Environment
+
+```bash
 python -m venv venv
+```
 
-2.Activate a virtual environment
-``` bash
+### 3. Activate the Virtual Environment
+
+**For Windows (PowerShell):**
+
+```powershell
 venv\Scripts\Activate.ps1
+```
 
-3.Install Requirements
-``` bash
-pip install-r requirements.txt
+**For Windows (Command Prompt):**
+
+```cmd
+venv\Scripts\activate.bat
+```
+
+**For macOS/Linux:**
+
+```bash
+source venv/bin/activate
+```
+
+### 4. Install Dependencies
+
+Install all the required Python packages:
+
+```bash
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
