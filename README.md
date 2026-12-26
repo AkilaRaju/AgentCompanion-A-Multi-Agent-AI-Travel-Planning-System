@@ -5,7 +5,7 @@ Follow these steps to set up and run the AgentCompanion project locally.
 ### 1. Clone the Repository
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
+git clone https://github.com/AkilaRaju/AgentCompanion-A-Multi-Agent-AI-Travel-Planning-System.git
 ```
 
 Navigate to the project directory:
