@@ -1,16 +1,133 @@
-# AgentCompanion - Multi-Agent AI Travel Planner
+# ✈️ AgentCompanion – Multi-Agent AI Travel Planner
 
-AgentCompanion is a Python travel-planning application that uses LangGraph, Groq, Tavily, Aviationstack, PostgreSQL, and FastAPI.
+An AI-powered travel planning application built using **Python, LangGraph, Groq, Tavily, Aviationstack, PostgreSQL, and FastAPI**.
 
-The application can:
+AgentCompanion integrates multiple AI-powered capabilities to help users search for flights, discover accommodation options, and generate personalized travel itineraries through an intelligent multi-agent workflow.
 
-- Search live flights through Aviationstack.
-- Search hotel information through Tavily.
-- Create a travel itinerary with Groq.
-- Save conversation/checkpoint state in PostgreSQL.
-- Run from a command-line test script or a FastAPI web interface.
+<p align="center">
+  <a href="https://agentcompanion-a-multi-agent-ai-travel.onrender.com">
+    <img src="https://img.shields.io/badge/Live%20Demo-Visit%20Application-brightgreen?style=for-the-badge" alt="Live Demo"/>
+  </a>
+  <img src="https://img.shields.io/badge/Python-3.11+-blue?style=for-the-badge&logo=python" alt="Python"/>
+  <img src="https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi" alt="FastAPI"/>
+  <img src="https://img.shields.io/badge/LangGraph-Multi--Agent-orange?style=for-the-badge" alt="LangGraph"/>
+  <img src="https://img.shields.io/badge/Deployment-Render-purple?style=for-the-badge" alt="Render"/>
+</p>
 
-## Requirements
+---
+
+## 🌍 Live Demo
+
+**Explore the deployed application:**
+
+https://agentcompanion-a-multi-agent-ai-travel.onrender.com
+
+> **Note:** The application is hosted on Render's free tier. After inactivity, the service may spin down, and the first request can take approximately 50 seconds or more to respond.
+
+---
+
+## ✨ Features
+
+- **Live Flight Search:** Retrieves flight information using the Aviationstack API.
+- **Hotel Information Search:** Uses Tavily to discover relevant hotel and accommodation information.
+- **AI-Powered Itinerary Generation:** Generates personalized travel itineraries using Groq-powered language models.
+- **Multi-Agent Workflow:** Uses LangGraph to coordinate travel-planning tasks.
+- **Persistent Conversation State:** Stores conversation and checkpoint information using PostgreSQL.
+- **Interactive Web Interface:** Provides a FastAPI-powered interface for submitting travel requests.
+- **Command-Line Testing:** Supports testing through a Python command-line script.
+
+---
+
+## 🧠 Technology Stack
+
+| Category | Technology |
+|---|---|
+| Programming Language | Python 3.11+ |
+| AI Orchestration | LangGraph |
+| Large Language Model | Groq |
+| Web Search | Tavily |
+| Flight Information | Aviationstack |
+| Backend Framework | FastAPI |
+| Database | PostgreSQL |
+| Checkpoint Management | LangGraph PostgreSQL Checkpointer |
+| Frontend | HTML, CSS, JavaScript |
+| Deployment | Docker, Render |
+| Version Control | Git, GitHub |
+
+---
+
+## 🏗️ How It Works
+
+AgentCompanion combines AI orchestration, external APIs, and persistent storage to process travel-planning requests.
+
+### Workflow
+
+1. The user submits a travel request through the web interface.
+2. FastAPI receives and processes the request.
+3. LangGraph coordinates the travel-planning workflow.
+4. Groq generates AI-powered travel responses and itineraries.
+5. Tavily searches for hotel and accommodation information.
+6. Aviationstack retrieves flight information.
+7. PostgreSQL stores conversation and checkpoint state.
+8. The generated travel response is returned to the user.
+
+---
+
+## 📸 Application Screenshots
+
+Add your actual application screenshots here.
+
+Create a `screenshots` folder in the project root and add your screenshots.
+
+Example:
+
+```markdown
+![AgentCompanion Homepage](screenshots/homepage.png)
+```
+
+You can add more screenshots:
+
+```markdown
+![Travel Planning Results](screenshots/travel-results.png)
+```
+
+---
+
+## 📁 Project Structure
+
+```text
+AgentCompanion-A-Multi-Agent-AI-Travel-Planning-System/
+│
+├── app.py                 # FastAPI web application
+├── backend.py             # LangGraph workflow and AI integration
+├── test.py                # Command-line test runner
+├── requirements.txt       # Python dependencies
+├── .env                   # Environment variables (not committed)
+│
+├── .vscode/
+│   └── settings.json      # VS Code configuration
+│
+├── tools/
+│   ├── flight_tool.py     # Aviationstack flight search
+│   └── tavily_tool.py     # Tavily search integration
+│
+├── static/
+│   ├── style.css          # Frontend styling
+│   └── script.js          # Frontend JavaScript
+│
+└── template/
+    └── index.html         # FastAPI frontend template
+```
+
+---
+
+# ⚙️ Installation and Setup
+
+Follow these steps to run AgentCompanion locally.
+
+## Prerequisites
+
+Make sure you have the following installed:
 
 - Python 3.11 or newer
 - Git
@@ -18,40 +135,33 @@ The application can:
 - A Tavily API key
 - An Aviationstack API key
 - A reachable PostgreSQL database
-- Internet access
+- Internet connection
 
-The project currently uses `openai/gpt-oss-120b` in `backend.py`. Groq model availability can vary by account. If your account cannot use that model, replace it with another chat model shown by your Groq account's model list.
-
-## 1. Clone the project
+## 1. Clone the Repository
 
 ```bash
 git clone https://github.com/AkilaRaju/AgentCompanion-A-Multi-Agent-AI-Travel-Planning-System.git
+
 cd AgentCompanion-A-Multi-Agent-AI-Travel-Planning-System
 ```
 
-## 2. Create a virtual environment
+## 2. Create a Virtual Environment
 
-### Windows PowerShell
-
-```powershell
-py -3.11 -m venv venv
-```
-
-If Python 3.11 is not available through `py`, use:
+**Windows:**
 
 ```powershell
 python -m venv venv
 ```
 
-### macOS/Linux
+**macOS/Linux:**
 
 ```bash
 python3 -m venv venv
 ```
 
-## 3. Activate the virtual environment
+## 3. Activate the Virtual Environment
 
-### Windows PowerShell
+**Windows PowerShell:**
 
 ```powershell
 .\venv\Scripts\Activate.ps1
@@ -61,44 +171,41 @@ If PowerShell blocks activation:
 
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+
 .\venv\Scripts\Activate.ps1
 ```
 
-### Windows Command Prompt
+**Windows Command Prompt:**
 
 ```cmd
 venv\Scripts\activate.bat
 ```
 
-### macOS/Linux
+**macOS/Linux:**
 
 ```bash
 source venv/bin/activate
 ```
 
-After activation, the terminal prompt normally begins with `(venv)`.
+After activation, your terminal should display `(venv)`.
 
-## 4. Install dependencies
+## 4. Install Dependencies
 
-Run this from the project root:
+Upgrade pip and install the project dependencies:
 
 ```bash
 python -m pip install --upgrade pip
+
 python -m pip install -r requirements.txt
 ```
 
-On Windows, if `python` is not pointing to the virtual environment, use:
+**Note:** Run these commands after activating your virtual environment.
 
-```powershell
-.\venv\Scripts\python.exe -m pip install --upgrade pip
-.\venv\Scripts\python.exe -m pip install -r requirements.txt
-```
+## 5. Configure Environment Variables
 
-## 5. Create the `.env` file
+Create a file named `.env` in the project root directory.
 
-Create a file named `.env` in the project root.
-
-Add:
+Add the following configuration:
 
 ```env
 GROQ_API_KEY=your_groq_api_key
@@ -108,148 +215,140 @@ DATABASE_URL=postgresql://username:password@host:5432/database
 DEFAULT_ORIGIN_IATA=DAC
 ```
 
-Notes:
+### API Key Providers
 
-- `GROQ_API_KEY` is required by `backend.py`.
-- `TAVILY_API_KEY` is required when hotel search is executed.
-- `AVIATIONSTACK_API_KEY` is required for live flight requests.
-- `DATABASE_URL` is required because `backend.py` creates the LangGraph PostgreSQL checkpointer at import time.
-- `DEFAULT_ORIGIN_IATA` is optional. It defaults to `DAC`.
-- Never commit `.env`. It is ignored by `.gitignore`.
-- Never share real API keys or database passwords.
+| Service | Purpose | API Key |
+|---|---|---|
+| Groq | AI itinerary generation | https://console.groq.com/ |
+| Tavily | Hotel and web search | https://tavily.com/ |
+| Aviationstack | Flight information | https://aviationstack.com/ |
 
-### API key providers
+### Environment Variable Details
 
-- Groq: https://console.groq.com/
-- Tavily: https://tavily.com/
-- Aviationstack: https://aviationstack.com/
+- `GROQ_API_KEY`: Required for Groq model integration.
+- `TAVILY_API_KEY`: Required when hotel search is executed.
+- `AVIATIONSTACK_API_KEY`: Required for flight search requests.
+- `DATABASE_URL`: Required for PostgreSQL connectivity and LangGraph checkpoint storage.
+- `DEFAULT_ORIGIN_IATA`: Optional default airport code. Defaults to `DAC`.
 
-### PostgreSQL URL examples
+**Security:** Never commit your `.env` file or expose your API keys and database credentials publicly. The file should be ignored by `.gitignore`.
 
-Hosted PostgreSQL with SSL:
+### PostgreSQL Configuration
+
+For hosted PostgreSQL:
 
 ```env
 DATABASE_URL=postgresql://username:password@host:5432/database?sslmode=require
 ```
 
-Local PostgreSQL without SSL:
+For local PostgreSQL:
 
 ```env
 DATABASE_URL=postgresql://username:password@localhost:5432/database?sslmode=disable
 ```
 
-The application automatically adds `?sslmode=require` or `&sslmode=require` if `sslmode=` is not present. Therefore, use `sslmode=disable` explicitly for a local PostgreSQL server that does not support SSL.
+The application automatically adds `sslmode=require` when an SSL mode is not specified. Use `sslmode=disable` for a local PostgreSQL server that does not support SSL.
 
-## 6. Select the Python interpreter in VS Code
+---
 
-The project contains:
+## 6. Configure Python Interpreter in VS Code
 
-```text
-.vscode/settings.json
-```
-
-It sets the default interpreter path to:
-
-```text
-venv\Scripts\python.exe
-```
-
-In VS Code:
-
-1. Open the project root folder, not only the `tools` folder.
+1. Open the project root directory in VS Code.
 2. Press `Ctrl + Shift + P`.
-3. Run `Python: Select Interpreter`.
-4. Select:
+3. Select `Python: Select Interpreter`.
+4. Choose the Python interpreter from your project's virtual environment.
+5. Reload VS Code if necessary.
 
-```text
-venv\Scripts\python.exe
+Make sure VS Code uses the same virtual environment where the dependencies were installed.
+
+---
+
+## 7. Verify Dependencies
+
+Check whether all installed packages have compatible dependencies:
+
+```bash
+python -m pip check
 ```
 
-If the interpreter is not listed, choose `Enter interpreter path` and browse to the project `venv\Scripts\python.exe`.
-
-After changing the interpreter, reload VS Code:
-
-1. Press `Ctrl + Shift + P`.
-2. Run `Developer: Reload Window`.
-
-The interpreter must be the project virtual environment. Otherwise, VS Code/Pylance may report unresolved imports even when the terminal Python has the packages installed.
-
-## 7. Verify imports and dependencies
-
-From the project root:
-
-```powershell
-.\venv\Scripts\python.exe -c "import certifi, airportsdata, pycountry, requests, dotenv, tavily, langchain_groq, langchain_core, langgraph, psycopg, fastapi, uvicorn, pydantic, jinja2; from langgraph.checkpoint.postgres import PostgresSaver; from tools.tavily_tool import tavily_search; from tools.flight_tool import search_flights; from backend import run_travel_agent; print('All imports OK')"
-```
-
-Check dependency consistency:
-
-```powershell
-.\venv\Scripts\python.exe -m pip check
-```
-
-Expected result:
+Expected output:
 
 ```text
 No broken requirements found.
 ```
 
-## 8. Run the command-line test
+You can also verify the project imports:
 
-Run:
-
-```powershell
-.\venv\Scripts\python.exe test.py
+```bash
+python -c "import certifi, airportsdata, pycountry, requests, dotenv, tavily, langchain_groq, langchain_core, langgraph, psycopg, fastapi, uvicorn, pydantic, jinja2; from langgraph.checkpoint.postgres import PostgresSaver; from tools.tavily_tool import tavily_search; from tools.flight_tool import search_flights; from backend import run_travel_agent; print('All imports OK')"
 ```
 
-Enter a request such as:
+**Note:** This import verification also initializes the backend, so the PostgreSQL database and required environment configuration must be available.
+
+---
+
+# ▶️ Running the Application
+
+## 8. Run the Command-Line Application
+
+Execute:
+
+```bash
+python test.py
+```
+
+Example travel request:
 
 ```text
-plan from India to Mumbai
+Plan a trip from India to Mumbai.
 ```
 
-The test script:
+The command-line script:
 
-- Imports the travel agent.
-- Asks for a travel request.
-- Runs `run_travel_agent`.
-- Prints the final answer.
+1. Imports the travel agent.
+2. Accepts a travel request.
+3. Executes the LangGraph workflow.
+4. Displays the generated travel response.
 
-The database must be reachable because `backend.py` connects to PostgreSQL during import.
+**Note:** PostgreSQL must be reachable because the backend initializes its PostgreSQL checkpointer during import.
 
-## 9. Run the FastAPI web application
+## 9. Run the FastAPI Web Application
 
-### Option A: Run `app.py`
+### Option A: Run using app.py
 
-```powershell
-.\venv\Scripts\python.exe app.py
+```bash
+python app.py
 ```
 
-### Option B: Run Uvicorn directly
+### Option B: Run using Uvicorn
 
-```powershell
-.\venv\Scripts\python.exe -m uvicorn app:app --reload
+```bash
+python -m uvicorn app:app --reload
 ```
 
-Open:
+Open your browser:
 
 ```text
 http://127.0.0.1:8000/
 ```
 
-Health check:
+### API Endpoints
 
-```text
-http://127.0.0.1:8000/health
-```
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | Application homepage |
+| GET | `/health` | Application health check |
+| POST | `/api/travel` | Submit a travel-planning request |
 
-API endpoint:
+### Example API Request
+
+**Endpoint:**
 
 ```text
 POST http://127.0.0.1:8000/api/travel
 ```
 
-Example JSON body:
+**JSON Request Body:**
 
 ```json
 {
@@ -258,30 +357,11 @@ Example JSON body:
 }
 ```
 
-## Project structure
+---
 
-```text
-AgentCompanion-A-Multi-Agent-AI-Travel-Planning-System/
-├── app.py                 FastAPI web application
-├── backend.py             LangGraph agents, Groq LLM, PostgreSQL checkpointer
-├── test.py                Command-line test runner
-├── requirements.txt       Python dependencies
-├── .env                   Local secrets; not committed
-├── .vscode/
-│   └── settings.json      VS Code project interpreter setting
-├── tools/
-│   ├── flight_tool.py     Flight parsing and Aviationstack search
-│   └── tavily_tool.py     Tavily hotel/search client
-├── static/
-│   ├── style.css
-│   └── script.js
-└── template/
-    └── index.html         FastAPI frontend HTML
-```
+# 🔧 Troubleshooting
 
-## Troubleshooting
-
-### `ModuleNotFoundError`
+## 1. ModuleNotFoundError
 
 Example:
 
@@ -289,116 +369,130 @@ Example:
 ModuleNotFoundError: No module named 'tavily'
 ```
 
-Install dependencies into the project virtual environment:
+**Solution:**
 
-```powershell
-.\venv\Scripts\python.exe -m pip install -r requirements.txt
+Make sure the virtual environment is activated and install the dependencies again:
+
+```bash
+python -m pip install -r requirements.txt
 ```
 
-Do not use a global `pip` when the project virtual environment is intended.
+## 2. GROQ_API_KEY is Missing
 
-### `Import "tools.tavily_tool" could not be resolved`
+**Solution:**
 
-Check:
-
-1. VS Code opened the project root folder.
-2. `Python: Select Interpreter` selected `venv\Scripts\python.exe`.
-3. The terminal working directory is the project root.
-4. VS Code was reloaded after changing the interpreter.
-
-The local import:
-
-```python
-from tools.tavily_tool import tavily_search
-```
-
-requires the project root to be on Python's import path.
-
-### `GROQ_API_KEY is missing`
-
-Create `.env` in the project root and add:
+Verify that your `.env` file exists in the project root and contains a valid Groq API key.
 
 ```env
 GROQ_API_KEY=your_groq_api_key
 ```
 
-The `.env` file must be in the project root because `load_dotenv()` searches from the current environment and project startup location.
+## 3. Groq Model Not Found
 
-### `model_not_found` or no access to the model
-
-The current model in `backend.py` is:
+The project currently uses the following model in `backend.py`:
 
 ```python
 model="openai/gpt-oss-120b"
 ```
 
-Groq model availability varies by account and can change.
+Groq model availability can vary by account.
 
-If your account does not have this model:
+If the model is unavailable:
 
-1. Check the models available to your Groq account.
-2. Replace the model string in `backend.py` with an available chat model.
-3. Run `test.py` again.
+1. Check the models available in your Groq account.
+2. Replace the model name in `backend.py`.
+3. Run the application again.
 
-### PostgreSQL connection errors
+## 4. PostgreSQL Connection Errors
 
-Check:
+Check the following:
 
-- `DATABASE_URL` exists in `.env`.
-- The database host is reachable.
-- The username/password/database name are correct.
-- The database server accepts the configured SSL mode.
-- Hosted PostgreSQL URLs usually use `sslmode=require`.
-- Local PostgreSQL URLs should use `sslmode=disable` if SSL is unavailable.
+- Database credentials are correct.
+- PostgreSQL server is running and reachable.
+- Database name and port are correct.
+- SSL configuration matches your database provider.
+- `DATABASE_URL` is correctly configured in `.env`.
 
-### `TAVILY_API_KEY is not set`
+## 5. Tavily API Key Errors
 
-Add:
+Ensure the following variable is present in `.env`:
 
 ```env
 TAVILY_API_KEY=your_tavily_api_key
 ```
 
-The Tavily client is created lazily, so importing `tools.tavily_tool` does not require the key. The key is required when `tavily_search()` is called.
+The Tavily client is created lazily, so the key is required when the search function is executed.
 
-### FastAPI template error
+## 6. FastAPI Template Error
 
-The template folder is named:
+The project uses a directory named:
 
 ```text
 template/
 ```
 
-`app.py` uses:
+The application references it through:
 
 ```python
 directory=str(BASE_DIR / "template")
 ```
 
-Do not rename the folder to `templates` unless you also update `app.py`.
+Keep the directory name consistent with the application configuration.
 
-### `pip check` reports conflicts
+## 7. Python Import Errors in VS Code
 
-Run:
+Check the following:
 
-```powershell
-.\venv\Scripts\python.exe -m pip install -r requirements.txt
-```
+1. Open the project root directory.
+2. Select the correct Python interpreter.
+3. Activate the project virtual environment.
+4. Install the required dependencies.
+5. Reload VS Code if necessary.
 
-If conflicts remain, recreate the virtual environment:
+---
 
-```powershell
-Remove-Item -Recurse -Force .\venv
-py -3.11 -m venv venv
-.\venv\Scripts\python.exe -m pip install --upgrade pip
-.\venv\Scripts\python.exe -m pip install -r requirements.txt
-```
+# ☁️ Deployment
 
-Only remove the `venv` folder when you are sure it is the project virtual environment.
+AgentCompanion is deployed using **Docker on Render**.
 
-## Security
+**Live Deployment URL:**
 
-- Never commit `.env`.
-- Never commit API keys or database passwords.
-- Rotate any key that was shared publicly or committed to Git history.
-- Use a separate database/user for development where possible.
+https://agentcompanion-a-multi-agent-ai-travel.onrender.com
+
+The Render service is connected to the GitHub repository and deploys from the `main` branch.
+
+---
+
+# 🔐 Security
+
+- Never commit `.env` files.
+- Never expose API keys or database passwords.
+- Store sensitive configuration in environment variables.
+- Rotate API keys if they are accidentally exposed.
+- Use secure database connections and appropriate database permissions.
+
+---
+
+## 👩‍💻 Author
+
+**Akila Raju**
+
+GitHub: [@AkilaRaju](https://github.com/AkilaRaju)
+
+Project Repository:
+
+[AgentCompanion – Multi-Agent AI Travel Planner](https://github.com/AkilaRaju/AgentCompanion-A-Multi-Agent-AI-Travel-Planning-System)
+
+Live Application:
+
+[Explore AgentCompanion](https://agentcompanion-a-multi-agent-ai-travel.onrender.com)
+
+---
+
+<p align="center">
+  ⭐ If you find this project interesting, consider giving it a star!
+</p>
+
+<p align="center">
+  <b>Built with Python, AI, and a passion for intelligent travel planning. ✈️</b>
+</p>
