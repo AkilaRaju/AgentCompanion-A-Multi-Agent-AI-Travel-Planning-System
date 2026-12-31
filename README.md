@@ -49,3 +49,4 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
+postgresql://travelagent:zsdK239kLuMs3cTuqZcZiptjdnucfbQ0@dpg-dcofocoae00c73enjllg-a.ohio-postgres.render.com/agent_01_memory
